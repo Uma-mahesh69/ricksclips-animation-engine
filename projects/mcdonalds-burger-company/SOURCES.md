@@ -1,20 +1,21 @@
 # Source notes
 
-These are primary-source starting points for fact-checking before recording the
-script. Network access was unavailable during package authoring, so the claims
-below are not represented as independently verified against the linked pages.
+These are official-source starting points. The Colab run fetches McDonald's
+latest SEC annual report and writes its machine-checked excerpts and claim
+statuses to `Claude/fact_check_report.md` before paid narration. A keyword match
+is evidence for review, not proof of a universal statement or a legal opinion.
 
-1. McDonald's Corporation, annual reports and SEC filings:
+1. McDonald's Corporation, SEC filings (CIK 63908):
    https://www.sec.gov/edgar/browse/?CIK=63908&owner=exclude
-   Check the description of company-operated and franchised restaurants, rent,
-   royalties, and property ownership/leases.
+   The notebook resolves the latest annual 10-K through SEC submissions data.
+   Check its franchise, rent, royalty, and real-estate disclosures.
 2. McDonald's Corporation, franchising:
    https://corporate.mcdonalds.com/corpmcd/our-company/franchising.html
    Check how the company describes its franchise relationship and real estate.
-3. Harry J. Sonneborn, historical role and real-estate strategy:
+3. McDonald's company history (not asserted as script evidence):
    https://www.mcdonalds.com/us/en-us/about-us/our-history.html
-   Confirm his role and the chronology from a company history or a reliable
-   independent history before retaining his attribution in the narration.
+   Historical roles and chronology are omitted from this narration. Do not
+   restore them without separate source verification.
 
 Avoid implying that McDonald's owns or leases every franchise location, or that
 rent is the only or principal source of company revenue. The script uses

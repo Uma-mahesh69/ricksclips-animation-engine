@@ -6,17 +6,18 @@ its own story adapter, cast, and 3D sets.
 
 ## Status
 
-- Script and storyboard are a sourced draft, not a historically fact-checked final.
+- `script.txt` is the authoritative 168-word narration draft. Colab prints its
+  exact path, count and estimated duration, then checks the latest SEC annual
+  report and saves an evidence report before paid narration.
 - The cast sheet is generated in Colab from the repository's locked Rick renderer.
-  Review it before rendering the preview.
-- No narration, music, or sound-effect files are included. Use a self-recorded
-  voice (free), and add newly licensed music/SFX from your own collection.
-- No API is called and no video is rendered by the GitHub development session.
+- Music and sound-effect files are not included. Supply licensed files and
+  accurate source/license declarations in Drive before running the notebook.
+- The GitHub development session does not call ElevenLabs or render video.
 
 ## Package layout
 
-- `script.txt`: narration draft.
-- `SOURCES.md`: source links and claims that need checking.
+- `script.txt`: single source-of-truth narration draft.
+- `SOURCES.md`: source links and verification scope.
 - `mcdonalds_cast.js`: new character designs using the existing character API.
 - `web/story.js`: timed character, camera, and shot adapter consumed by
   `blender/web/export_page.js`.
@@ -26,12 +27,14 @@ its own story adapter, cast, and 3D sets.
 
 ## Colab workflow
 
-Open `notebooks/colab_mcdonalds_short.ipynb` in Colab, select a T4 GPU runtime,
-and run the cells in order. The notebook stages this project with the existing
-Blender renderer, renders a full-length low-resolution preview, assembles it with
-voice/captions/audio, then runs `tools/study/qa_motion.py`. Full-resolution
-rendering is a separate, opt-in notebook cell and is not started automatically.
+Open `notebooks/colab_mcdonalds_short.ipynb`, set up the T4, Drive authorization,
+and Colab Secret `ELEVEN_API_KEY`, then use **Runtime → Run all**. Add licensed
+`music.mp3`, `sfx_cues.json`, cue files and `LICENSES.txt` to the Drive project's
+`Raw/audio` directory first. The notebook uses the SEC report gate, guarded
+ElevenLabs credit ledger, resumable frame checkpoints and automatic preview QA.
+Full-resolution rendering starts automatically only after the complete preview
+passes `tools/study/qa_motion.py`.
 
 Keep the project's `Raw`, `Claude`, and `Rendered` folders in Google Drive.
-The notebook checkpoints rendered frames to Drive after each chunk and can
-restore them after a Colab disconnect.
+The exact Run-all requirements, license manifest format, credit accounting and
+remaining account-owner actions are in `docs/GOOGLE_COLAB_PRODUCTION.md`.

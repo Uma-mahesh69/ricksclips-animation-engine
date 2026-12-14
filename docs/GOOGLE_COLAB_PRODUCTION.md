@@ -1,93 +1,111 @@
-# Google Colab production: McDonald's Short
+# Automated Google Colab production: McDonald's Short
 
-The committed project package and `notebooks/colab_mcdonalds_short.ipynb` are
-project-specific. They reuse the repository's existing Blender CLI renderer and
-locked `characters/rick.js`; the only renderer addition is a project-owned
-`parts/e_mcdonalds.py` extension copied into the working Blender package by the
-notebook. `RENDER_BLENDER.bat`, `characters/rick.js`, and the renderer parts are
-not edited.
+The production notebook is designed for **Runtime → Run all**:
 
-## What you need
+<https://colab.research.google.com/github/Uma-mahesh69/ricksclips-animation-engine/blob/main/notebooks/colab_mcdonalds_short.ipynb>
 
-- A Google account with Drive and Colab access. Select a T4 GPU runtime; GPU
-  availability and session limits depend on Google's current free-tier policy.
-- Your GitHub repository URL and branch. The notebook defaults to
-  `Uma-mahesh69/ricksclips-animation-engine`, `main`; no GitHub token is needed
-  while the fork is public.
-- A voice recording in English (free and integrated), or ElevenLabs API key and
-  voice ID if you explicitly select paid TTS. The paid path displays the
-  repository's approximate character credit cost and asks for an interactive
-  confirmation before its one-take call.
-- One newly licensed music track and licensed SFX files you are allowed to use.
-  Add them to the Drive project's `Raw/audio` directory and edit
-  `sfx_cues.json`. The repository does not bundle these media assets.
-- No local GPU, Docker, or Windows computer is needed for the Colab render.
+It uses the repository's existing browser story exporter and Blender EEVEE
+renderer. It does not replace 3D animation with stills. The project-only
+`parts/e_mcdonalds.py` extension is staged in a working copy; locked renderer
+files and `characters/rick.js` are not modified.
 
-The notebook installs Blender 3.6.18 (the existing renderer uses Blender's
-`BLENDER_EEVEE` and `scene.eevee` API), Node.js 20.18.1 (for the pinned
-Playwright release), Playwright/Chromium, FFmpeg, Faster-Whisper, NumPy,
-SoundFile, and Pillow. Whisper runs on CPU; Blender uses the selected Colab GPU
-for the existing EEVEE scene pipeline.
+## One-time setup
 
-## Run order
+1. In Colab, select **Runtime → Change runtime type → T4 GPU**.
+2. Open **Secrets** in the Colab sidebar, create `ELEVEN_API_KEY`, and enable
+   notebook access. Never put the key in the notebook or repository.
+3. On the first run, authorize Google Drive when Google presents its OAuth
+   dialog. Colab requires this account-level authorization; code cannot safely
+   bypass it. Later sessions may still require reauthorization.
+4. Put a fresh, licensed `music.mp3`, `sfx_cues.json`, all cue-referenced SFX
+   files, and `LICENSES.txt` in:
 
-1. Open the notebook in Colab, choose **Runtime → Change runtime type → T4 GPU**,
-   then run the Drive and repository cells. It clones or fast-forwards the
-   configured fork's branch to its latest commit.
-2. Read `Raw/script.txt` and `SOURCES.md`. The script is a sourced draft; the
-   historical attribution and the company's current property/franchise
-   disclosures need manual verification. The development session could not
-   retrieve those sources, so no factual verification is claimed. Check current
-   YouTube results for copycat saturation before publication.
-3. Generate and review the new-cast design sheet. Enter the notebook's cast
-   approval only after reviewing it. The next production cell also requires
-   explicit confirmation that you checked the script's sources.
-4. Record the approved script and place the audio in `Raw/voice.wav` (or
-   `Raw/voice.mp3`), or change the notebook's `VOICE_MODE` to `elevenlabs`.
-   Upload a self-recording for the free path. The default does not call any TTS
-   service.
-5. Run voice tightening, CPU word-level timing, and caption generation. Listen
-   to the full narration and inspect/fix `Claude/audio/words.json` and the
-   caption spelling before continuing.
-6. Put a new, licensed music track and SFX files in `Raw/audio/`. Create cue
-   entries with start times in seconds and gains near `-12 dB`; target about
-   eight SFX hits per ten seconds. The mixer targets music 20 dB below voice,
-   voice compression around 3:1, and a -14 LUFS / -2 dBTP master. It uses
-   FFmpeg's two-pass `loudnorm`.
-7. Export the browser-authored character cards and per-frame story data, build
-   the existing Blender scene plus the project extension, then render the
-   complete 45-50 second moving preview at half resolution. Preview frames,
-   logs, source timing and checkpoints are saved to Drive.
-8. The notebook assembles an MP4 with the same 0.4 screen-blend glow and ASS
-   captions as `blender/RENDER_BLENDER.bat`, then runs:
+   `MyDrive/Projects/McDonalds-Not-Really-a-Burger-Company/Raw/audio/`
+
+   The manifest must include a line for every media filename:
 
    ```text
-   python3 tools/study/qa_motion.py <preview.mp4>
+   music.mp3 | https://source.example/track | License name and permitted use
+   whoosh.wav | https://source.example/whoosh | License name and permitted use
    ```
 
-   Do not render full resolution unless QA passes. If it fails, revise the
-   story actions/camera and rerun the preview.
-9. The 1080x1920 EEVEE render is a separate, opt-in notebook cell requiring you
-   to type an explicit confirmation. It renders frame chunks, mirrors completed
-   frames to Drive, restores valid frames after a runtime disconnect, and
-   assembles a uniquely named MP4 in `Rendered`.
+   Replace the example with the real source and rights. The notebook verifies
+   that files, cue entries and declarations exist; it cannot legally certify
+   the license. The project requires at least 35 SFX cue entries for its maximum
+   50-second duration. The repository intentionally ships no audio files or
+   license declarations.
 
-All rendering runs in Colab, never in the GitHub agent session. The notebook
-does not estimate render speed; measure a real preview chunk in Colab first.
+## Configure and run
 
-## Source-verified renderer interfaces
+All production settings are in the notebook's first code cell. Defaults select
+ElevenLabs voice `CwhRBWXzGAHq8TQ4Fs17`, retrieve `ELEVEN_API_KEY` from Colab
+Secrets, and set a cumulative 1200-credit limit. The script is the committed
+`projects/mcdonalds-burger-company/script.txt`; every run synchronizes it to
+Drive's `Raw/script.txt` so an old Drive edit cannot silently take precedence.
+Before narration, the notebook prints the exact active script path, character
+count, spoken-word count and approximate duration.
 
-The notebook follows repository interfaces:
+With the one-time setup complete, choose **Runtime → Run all**. The workflow
+mounts Drive, pulls `main`, installs Blender 3.6.18 and runtime dependencies,
+checks the T4, renders/saves the cast sheet, retrieves the SEC annual filing for
+a factual-source report, and checks licensed-audio declarations before making
+any paid TTS request. It then generates or reuses narration, tightens it without
+clipping words, creates word timings/captions and the audio mix, exports
+character cards/story frames, and builds the existing Blender scene.
 
-- `python3 tools/build_toon.py projects/mcdonalds-burger-company`
-- `python3 build.py` from the staged `blender/` directory
-- `node export.mjs data` from that directory
-- `blender -b -P scene.py -- --data data --out frames --frames 0-N --engine EEVEE --samples 16 --resume`
-- `tools/tighten_voice.py`, `tools/timing.py`, `tools/captions.py`, and
-  `tools/study/qa_motion.py`
+The full 540×960 moving preview is rendered first. Frames are checkpointed to
+Drive after each 90-frame chunk; on rerun, valid Drive frames are restored and
+only missing/invalid frames are rendered. The preview MP4, all shot-middle
+stills in a contact sheet, source report, narration, captions, audio, data and
+logs are saved under the project's `Claude` folder. The repository's
+`tools/study/qa_motion.py` must pass before any full-resolution rendering. If it
+fails, or any other technical gate fails, execution stops and no final render
+starts. If it passes, `AUTO_FULL_RENDER=True` starts the 1080×1920 render and
+assembles a uniquely named MP4 in `Rendered`.
 
-`tools/new_project.py` is intentionally not called: it scaffolds a Three.js
-project, while this package targets the existing Blender scene exporter.
-`RENDER_BLENDER.bat` is not used because it searches Windows installation
-paths and uses Windows batch syntax. The notebook calls the cross-platform
-`scene.py` CLI directly.
+## ElevenLabs cost and restart behavior
+
+The existing `tools/tts.py` estimates one v3 credit per script character. The
+notebook reserves the exact character count (including delivery tags) in
+`Claude/audio/elevenlabs_credit_ledger.json` **before** each request. The
+reservation is cumulative and survives runtime disconnects. If adding a
+request would exceed `MAX_ELEVENLABS_CREDITS`, it fails before contacting the
+API. An incomplete/ambiguous prior attempt is not retried automatically, to
+avoid accidentally paying twice.
+
+Valid narration is keyed by the active script hash and reused after a
+disconnect. If the measured tightened narration exceeds 50 seconds, the
+notebook applies its single bounded script trim and retries only if the
+cumulative credit reservation still fits the limit. It never makes a third
+take; if the shortened narration still misses the 45–50-second range, it stops.
+The normal path makes one TTS request. `AUTO_APPROVE=True` removes the typed
+spend confirmation: it is explicit authorization to make the configured
+request within the stated cap.
+
+## What remains account-owner controlled
+
+- T4 availability, Colab/Drive OAuth and Colab Secret access are controlled by
+  Google; the first Drive mount may pause Run all for Google authorization.
+- The API key must be active and have sufficient account credits. The notebook
+  does not print, save, or commit it.
+- You must supply actual licensed music/SFX and accurate source/license
+  declarations. Missing or incomplete files stop the run; license validity
+  itself is not automatically certified.
+- The SEC source check writes `Claude/fact_check_report.md`. It reports the
+  filing and evidence excerpts and blocks paid narration if the source cannot
+  be retrieved or the expected franchise/lease/rent/royalty terms are absent.
+  Keyword evidence is not a claim that every location uses the same
+  arrangement. The script avoids a named historical attribution; any claim
+  not supported by the report must be revised before production.
+- The motion QA result, frame completeness, Blender success, audio duration,
+  output validity and credit limit remain hard gates. Automation does not
+  override them.
+
+## Verification boundary
+
+The notebook/helper syntax, configuration, core validation and recovery logic
+are tested in the repository session. This session cannot authenticate to
+Google Colab/Drive, access the user's Colab Secret, legally verify supplied
+audio licenses, or run the T4 render. Therefore a successful fresh-Colab
+Run-all execution and an actual preview QA pass cannot be claimed until you run
+it in your Colab account.
