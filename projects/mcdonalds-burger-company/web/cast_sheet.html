@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>McDonald's Short - Character Design Sheet</title>
+  <style>
+    body { margin: 0; background: #e8dfd2; font-family: sans-serif; }
+    canvas { display: block; width: 1200px; height: 900px; }
+  </style>
+</head>
+<body>
+  <canvas id="sheet" width="1200" height="900"></canvas>
+  <script type="module">
+    import { rick } from "./toon.js";
+    import { CAST } from "./mcdonalds_cast.js";
+
+    const canvas = document.querySelector("#sheet");
+    const g = canvas.getContext("2d");
+    g.fillStyle = "#f4ead8";
+    g.fillRect(0, 0, canvas.width, canvas.height);
+    g.fillStyle = "#30231f";
+    g.font = "bold 42px sans-serif";
+    g.fillText("McDonald's: The Lease Behind the Arches", 54, 72);
+    g.font = "22px sans-serif";
+    g.fillText("New cast preview — review before rendering", 56, 110);
+
+    const people = [
+      ["kroc", "Ray Kroc", "shock", "point"],
+      ["sonneborn", "Harry Sonneborn", "think", "holdUp"],
+      ["operator", "Franchise operator", "smile", "staff"],
+      ["crew", "Restaurant crew", "grin", "wave"],
+      ["customer", "Customer", "smile", "wave"],
+    ];
+    const centers = [145, 375, 605, 835, 1065];
+    people.forEach(([key, name, expr, gesture], i) => {
+      g.fillStyle = "#fffaf0";
+      g.beginPath();
+      g.roundRect(centers[i] - 100, 160, 200, 650, 22);
+      g.fill();
+      g.strokeStyle = "#4a352a";
+      g.lineWidth = 3;
+      g.stroke();
+      g.save();
+      g.translate(centers[i], 750);
+      g.scale(0.82, 0.82);
+      rick(g, CAST[key], { expr, L: gesture, R: "hang" });
+      g.restore();
+      g.fillStyle = "#30231f";
+      g.font = "bold 18px sans-serif";
+      g.textAlign = "center";
+      g.fillText(name, centers[i], 790, 180);
+      g.textAlign = "left";
+    });
+    window.sheetReady = true;
+  </script>
+</body>
+</html>
